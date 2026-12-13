@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#051846">
+  <title>圣诞弹珠夜 · 雪球大冒险</title>
+  <meta name="description" content="七颗雪球，八个圣诞关卡。撞碎薄荷糖，敲响金铃，再用一阵风把雪球送回雪橇。鼠标、触屏和键盘都能玩。">
+  <meta name="application-name" content="圣诞弹珠夜">
+  <meta name="game-version" content="1.0.2">
+  <link rel="icon" href="__ICON__">
+  <style>__STYLE__</style>
+</head>
+<body data-layout="wide">
+  <svg xmlns="http://www.w3.org/2000/svg" id="symbols" aria-hidden="true">
+    <symbol id="ic-pause" viewBox="0 0 32 32"><rect x="6.4" y="4.5" width="7.2" height="23" rx="2.3"/><rect x="18.4" y="4.5" width="7.2" height="23" rx="2.3"/></symbol>
+    <symbol id="ic-audio" viewBox="0 0 32 32"><path d="M2 12q0-2 2-2h5l6-5q2-1 2 1v20q0 2-2 1l-6-5H4q-2 0-2-2Z"/><path d="M21 11q4 5 0 10m4-15q9 10 0 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="ic-muted" viewBox="0 0 32 32"><path d="M2 12q0-2 2-2h5l6-5q2-1 2 1v20q0 2-2 1l-6-5H4q-2 0-2-2Z"/><path d="m22 12 7 8m0-8-7 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="ic-help" viewBox="0 0 32 32"><path d="M9 10q1-6 8-6 7 0 7 6c0 6-8 5-8 11" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round"/><circle cx="16" cy="27.5" r="2.8"/></symbol>
+    <symbol id="ic-close" viewBox="0 0 32 32"><path d="m7 7 18 18M25 7 7 25" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 32 32"><path d="M7 6Q7 2 11 4L28 14Q31 16 28 18L11 28Q7 30 7 26Z"/></symbol>
+    <symbol id="ic-cup" viewBox="0 0 32 32"><path d="M7 3H25L24 8H29Q29 19 21 19L18 21V24L23 26V29H9V26L14 24V21L11 19Q3 19 3 8H8ZM8 10H5Q6 16 10 16ZM24 10H27Q26 16 22 16Z" fill-rule="evenodd"/></symbol>
+    <symbol id="ic-full" viewBox="0 0 32 32"><path d="M4 12V4H12M20 4H28V12M28 20V28H20M12 28H4V20" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="ic-replay" viewBox="0 0 32 32"><path d="M4.5 12a12 12 0 1 1 0 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M2 4V15L13 14Z"/></symbol>
+    <symbol id="ic-wind" viewBox="0 0 32 32"><path d="M2 11H17a4 4 0 1 0-4-4M3 16H25a4 4 0 1 0-4-4M7 21H18a4 4 0 1 1-4 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  </svg>
+  <div id="village"></div>
+  <canvas id="weather" aria-hidden="true"></canvas>
+  <canvas id="festoon" aria-hidden="true"></canvas>
+  <main id="stage" aria-label="圣诞弹珠夜">
+    <div id="playfield">
+      <img id="standby" alt="" hidden>
+      <canvas id="board" tabindex="0" role="application" aria-label="弹珠球桌。移动鼠标瞄准，点击发射。也可用方向键瞄准、空格键发射，飞行中按左右键吹风。"></canvas>
+    </div>
+    <div hidden aria-hidden="true">
+      <canvas id="table"></canvas>
+      <canvas id="baubles"></canvas>
+      <canvas id="playfx"></canvas>
+      <canvas id="frame"></canvas>
+    </div>
+    <img id="title" class="left" data-art="title" alt="圣诞弹珠夜" draggable="false">
+    <section id="scorePanel" class="left" aria-label="闯关进度">
+      <img class="wood" data-art="score" alt="">
+      <h1 id="levelHead"><span id="level"></span><b id="levelName"></b></h1>
+      <div id="scoreCaption">本关得分</div>
+      <div id="score" class="digits">0</div>
+      <div id="goal"><div id="scoreBar" role="progressbar" aria-label="本关得分" aria-valuemin="0"><div id="fill"></div></div><img data-art="star" alt=""></div>
+      <div id="targetLine">目标 <span class="digits" id="target"></span></div>
+      <div class="engraving" aria-hidden="true"></div>
+      <div id="stockRow"><span>剩余雪球</span><span class="digits" id="stock"></span></div>
+      <div id="pearls"></div>
+      <div id="smallCombo" hidden></div>
+    </section>
+    <div id="best" class="left"><svg><use href="#ic-cup"/></svg><span>最高纪录</span><span id="bestValue" class="digits">0</span></div>
+    <nav id="nav" class="right" aria-label="控制">
+      <button class="round" id="soundBtn" aria-label="关闭声音" title="关闭声音 (M)"><svg><use id="soundIcon" href="#ic-audio"/></svg></button>
+      <button class="round" id="helpBtn" aria-label="玩法说明" title="玩法说明 (H)"><svg><use href="#ic-help"/></svg></button>
+      <button class="round" id="pauseBtn" aria-label="暂停游戏" title="暂停游戏 (Esc)"><svg><use href="#ic-pause"/></svg></button>
+    </nav>
+    <section id="magic" class="right" aria-label="魔法彩球">
+      <h2 class="decTitle">魔法彩球</h2>
+      <div id="powers">
+        <div class="power"><div class="obj"><img data-art="star" alt=""></div><div><b>金星</b><span id="starHint">得分倍率 +0.5</span></div></div>
+        <div class="power"><div class="obj"><img data-art="bell" alt=""></div><div><b>金铃</b><span>点亮周围彩球</span></div></div>
+        <div class="power"><div class="obj"><img data-art="mint" alt=""></div><div><b>薄荷糖</b><span>分裂出新雪球</span></div></div>
+      </div>
+    </section>
+    <section id="comboPanel" class="right" hidden>
+      <h2 class="decTitle" id="chainCaption">本球连击</h2>
+      <div id="combo" class="digits">0</div>
+      <div id="multi" class="digits">×1</div>
+      <div class="earned"><span>本球得分</span> <span class="digits" id="gain"></span></div>
+      <div id="windState"><svg><use href="#ic-wind"/></svg><span id="windLabel"></span></div>
+    </section>
+    <button id="inventory" class="right pill" hidden><img data-art="gift" alt="">我的礼物 <span id="itemCount" class="digits"></span></button>
+    <div id="helper" class="right">
+      <div id="bubble"><span id="tipA"></span><b id="tipB"></b></div>
+      <div class="snowShadow"></div>
+      <img id="buddy" data-art="snowman" alt="雪人小叮当" draggable="false">
+    </div>
+    <div id="mobileTools">
+      <button id="mobGifts" class="round" aria-label="我的礼物" hidden><img data-art="gift" alt=""></button>
+
+    </div>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <div id="overlay" hidden>
+    <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" tabindex="-1"></section>
+  </div>
+  <div class="sr" id="status" aria-live="polite"></div>
+  <div id="boot" role="status"><span></span></div>
+  <noscript>请在支持 JavaScript 的浏览器中打开《圣诞弹珠夜》。</noscript>
+  <script>__GAME__</script>
+</body>
+</html>

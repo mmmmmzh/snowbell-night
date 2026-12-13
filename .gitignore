@@ -1,0 +1,12 @@
+node_modules/
+dist/
+promo/
+.env
+.env.*
+.tmp/
+test-output/
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
