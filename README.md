@@ -66,6 +66,7 @@ npm run dev
 | `npm run windows` | 在 Windows x64 下，把已构建的 HTML 嵌入桌面程序 |
 | `npm run test:windows` | 由不显示窗口的 WebView2 测试程序核对关卡、素材、画布像素、本地存储、快速瞄准与碰撞时的稳定性 |
 | `npm run test:offline` | 核对 Windows 内嵌的网页与离线文件是否一致，检查存储不可用、图片解码延后、取消发射、失败和重开 |
+| `npm run test:windows:frames` | 在屏幕外运行本机 WebView2，逐帧抓取 220 张游戏画面，检查快速转向、细微瞄准和碰撞时球桌内部是否出现大面积黑色。仅分析游戏窗口的内存图像，不读取桌面 |
 | `npm run pack:windows` | 在 Windows 上将游戏和源码分别压缩，逐个校验包内文件。请先运行 `npm run build` 和 `npm run windows` |
 | `npm run preview` | 将不同尺寸的游戏截图写到 `test-output/` |
 

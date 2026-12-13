@@ -1,4 +1,5 @@
-param([switch]$Verify)
+param([switch]$Verify, [switch]$Frames)
+if ($Frames) { $Verify = $true }
 $ErrorActionPreference = 'Stop'
 if ($PSVersionTable.PSEdition -eq 'Desktop') {
     # npm may hand Windows PowerShell a PowerShell 7 module path.
@@ -36,8 +37,9 @@ $forms = Join-Path $out 'Microsoft.Web.WebView2.WinForms.dll'
 $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $gameName = [string]::Concat([char[]]@(0x5723,0x8BDE,0x5F39,0x73E0,0x591C))
 if ($Verify) {
+    $hostSource = if ($Frames) { 'tests\WindowsFrames.cs' } else { 'tests\WindowsSmoke.cs' }
     $smoke = Join-Path $out 'Verify.exe'
-    & $csc /nologo /codepage:65001 /platform:x64 /target:exe /define:VERIFY /optimize+ /win32icon:.tmp\snowbell.ico /win32manifest:desktop\app.manifest "/out:$smoke" /resource:index.html,Game.html /reference:System.Drawing.dll /reference:System.Windows.Forms.dll "/reference:$core" "/reference:$forms" desktop\Snowbell.cs tests\WindowsSmoke.cs
+    & $csc /nologo /codepage:65001 /platform:x64 /target:exe /define:VERIFY /optimize+ /win32icon:.tmp\snowbell.ico /win32manifest:desktop\app.manifest "/out:$smoke" /resource:index.html,Game.html /reference:System.Drawing.dll /reference:System.Windows.Forms.dll "/reference:$core" "/reference:$forms" desktop\Snowbell.cs $hostSource
     if ($LASTEXITCODE -ne 0) { throw 'Could not compile WebView2 integration test' }
     & $smoke
     if ($LASTEXITCODE -ne 0) { throw 'WebView2 integration test failed' }

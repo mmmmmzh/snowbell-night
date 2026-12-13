@@ -50,7 +50,8 @@ function New-SnowbellArchive {
         Write-Output ("Verified {0} files in {1}" -f $selected.Count,$destination)
     } finally { $check.Dispose() }
 }
-$playerFiles = @(($name + '.html'),$guide,('Windows\' + $name + '.exe'),'Windows\Microsoft.Web.WebView2.Core.dll','Windows\Microsoft.Web.WebView2.WinForms.dll','Windows\WebView2Loader.dll','Windows\WebView2-LICENSE.txt','Windows\WebView2-NOTICE.txt')
+Copy-Item -LiteralPath 'LICENSE' -Destination (Join-Path $dist 'LICENSE.txt')
+$playerFiles = @(($name + '.html'),$guide,'LICENSE.txt',('Windows\' + $name + '.exe'),'Windows\Microsoft.Web.WebView2.Core.dll','Windows\Microsoft.Web.WebView2.WinForms.dll','Windows\WebView2Loader.dll','Windows\WebView2-LICENSE.txt','Windows\WebView2-NOTICE.txt')
 New-SnowbellArchive -Base $dist -Title ($name + '-' + $play) -Items $playerFiles
 $projectFiles = @('src','tools','tests','desktop','art','assets','index.html','README.md','LICENSE','.nojekyll','.gitignore','.prettierrc.json','package.json','package-lock.json')
 # Include the reproducible edit, voice takes and timing cues. Keep intermediate

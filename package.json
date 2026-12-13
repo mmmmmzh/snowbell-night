@@ -13,6 +13,7 @@
     "test:stability": "node tests/stability.mjs && node tests/repaint.mjs && node tests/composite.mjs && node tests/blackout.mjs",
     "test:offline": "node tests/offline.mjs",
     "test:windows": "powershell.exe -File tools/windows.ps1 -Verify",
+    "test:windows:frames": "powershell.exe -File tools/windows.ps1 -Verify -Frames",
     "windows": "powershell.exe -File tools/windows.ps1",
     "pack:windows": "powershell.exe -File tools/package.ps1",
     "preview": "node tests/preview.mjs",
