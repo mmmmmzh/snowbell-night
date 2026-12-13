@@ -60,7 +60,7 @@ npm run dev
 | --- | --- |
 | `npm run assets` | 从六张原画裁切、压缩素材，更新 `assets/` |
 | `npm run test:layout` | 在多种屏幕尺寸检查遮挡、越界和窄屏计分牌 |
-| `npm run test:stability` | 检查快速瞄准、边缘切换、金星与金铃碰撞和画布重置。用四种像素密度对比局部与整桌重绘，检查横竖屏切换，再截取桌面鼠标和移动触屏操作后的合成画面做像素对比 |
+| `npm run test:stability` | 检查快速瞄准、碰撞、不同像素密度和横竖屏切换。模拟黑帧、透明帧与画布丢失，检查浏览器合成后的球桌画面 |
 | `npm run test:ui` | 断网载入成品 HTML，测试触屏、键盘、鼠标、暂停、重载续关、抽卡、八关和无尽模式 |
 | `npm run balance -- 300 campaign` | 用固定随机种子模拟 300 局，输出过关率、用球数和时长分位数 |
 | `npm run windows` | 在 Windows x64 下，把已构建的 HTML 嵌入桌面程序 |
